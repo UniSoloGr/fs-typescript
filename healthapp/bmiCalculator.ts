@@ -20,7 +20,7 @@ const parseArguments = (args: string[]): Values => {
     }
 }
 
-const calculateBmi = (height: number, weight: number): string => {
+export const calculateBmi = (height: number, weight: number): string => {
     const bmi = weight / (height / 100)**2;
 
     if (bmi < 16.0) return 'Underweight (Severe thinness)';
@@ -33,13 +33,15 @@ const calculateBmi = (height: number, weight: number): string => {
     return 'Obese (Class III)';
 }
 
-try {
-    const { value1, value2 } = parseArguments(process.argv);
-    console.log(calculateBmi(value1, value2))
-} catch (error: unknown) {
-    let errorMessage = 'Something bad happened.'
-    if (error instanceof Error) {
-        errorMessage += ' Error: ' + error.message;
+if (process.argv[1] === import.meta.filename) {
+    try {
+        const { value1, value2 } = parseArguments(process.argv);
+        console.log(calculateBmi(value1, value2));
+    } catch (error: unknown) {
+        let errorMessage = 'Something bad happened.';
+        if (error instanceof Error) {
+            errorMessage += ' Error: ' + error.message;
+        }
+        console.log(errorMessage);
     }
-    console.log(errorMessage)
 }
