@@ -1,4 +1,4 @@
-import { isNotNumber } from "./utils.ts"
+import { isNotNumber } from "./utils.ts";
 
 interface UserInput {
     target: number;
@@ -30,14 +30,14 @@ const parseArguments = (args: string[]): UserInput => {
             values: userArgs.slice(1),
         };
     }
-}
+};
 
-const calculateExercises = (targetHours: number, trainingHours: number[]): Result => {
+export const calculateExercises = (targetHours: number, trainingHours: number[]): Result => {
     const getRating = (targetAverageRatio: number) => {
         if (targetAverageRatio >= 1) return 3;
         if (targetAverageRatio > 0.75) return 2;
         return 1;
-    }
+    };
 
     const periodLength = trainingHours.length;
     const trainingDays = trainingHours.filter((trainingDay) => (trainingDay > 0)).length;
@@ -51,7 +51,7 @@ const calculateExercises = (targetHours: number, trainingHours: number[]): Resul
         1: 'it is time to lock in!',
         2: 'well done, but still could do better',
         3: 'great job!'
-    }
+    };
 
     return {
         periodLength: trainingHours.length,
@@ -61,16 +61,16 @@ const calculateExercises = (targetHours: number, trainingHours: number[]): Resul
         ratingDescription: ratingDescription[rating],
         target: targetHours,
         average: averageTrainingTime,
-    }
-}
+    };
+};
 
 try {
     const {target, values} = parseArguments(process.argv);
     console.log(calculateExercises(target, values));
 } catch (error: unknown) {
-    let errorMessage = 'Something bad happened.'
+    let errorMessage = 'Something bad happened.';
     if (error instanceof Error) {
         errorMessage += ' Error: ' + error.message;
     }
-    console.log(errorMessage)
+    console.log(errorMessage);
 }

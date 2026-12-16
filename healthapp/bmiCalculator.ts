@@ -14,11 +14,11 @@ const parseArguments = (args: string[]): Values => {
         return {
             value1: Number(args[2]),
             value2: Number(args[3]),
-        }
+        };
     } else {
-        throw new Error('Provided values were not numbers')
+        throw new Error('Provided values were not numbers');
     }
-}
+};
 
 export const calculateBmi = (height: number, weight: number): string => {
     const bmi = weight / (height / 100)**2;
@@ -31,7 +31,7 @@ export const calculateBmi = (height: number, weight: number): string => {
     if (bmi < 35.0) return 'Obese (Class I)';
     if (bmi < 40.0) return 'Obese (Class II)';
     return 'Obese (Class III)';
-}
+};
 
 if (process.argv[1] === import.meta.filename) {
     try {
