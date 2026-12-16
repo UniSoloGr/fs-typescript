@@ -1,3 +1,10 @@
+import { isNotNumber } from "./utils.ts"
+
+interface UserInput {
+    target: number;
+    values: number[];
+}
+
 interface Result {
   periodLength: number,
   trainingDays: number,
@@ -8,7 +15,24 @@ interface Result {
   average: number
 }
 
-const calculateExercises = (trainingHours: number[], targetHours: number): Result => {
+const parseArguments = (args: string[]): UserInput => {
+    if (args.length < 4) {
+    throw new Error('Not enough arguments');
+    }
+
+    const userArgs = args.slice(2).map(Number);
+    
+    if (userArgs.some((number) => isNotNumber(number))) {
+        throw new Error('Provided values were not numbers');
+    } else {
+        return {
+            target: userArgs[0],
+            values: userArgs.slice(1),
+        };
+    }
+}
+
+const calculateExercises = (targetHours: number, trainingHours: number[]): Result => {
     const getRating = (targetAverageRatio: number) => {
         if (targetAverageRatio >= 1) return 3;
         if (targetAverageRatio > 0.75) return 2;
@@ -40,4 +64,13 @@ const calculateExercises = (trainingHours: number[], targetHours: number): Resul
     }
 }
 
-console.log(calculateExercises([3, 0, 2, 4.5, 0, 3, 1], 2))
+try {
+    const {target, values} = parseArguments(process.argv);
+    console.log(calculateExercises(target, values));
+} catch (error: unknown) {
+    let errorMessage = 'Something bad happened.'
+    if (error instanceof Error) {
+        errorMessage += ' Error: ' + error.message;
+    }
+    console.log(errorMessage)
+}

@@ -1,3 +1,25 @@
+import { isNotNumber } from "./utils.ts";
+
+interface Values {
+    value1: number;
+    value2: number
+}
+
+const parseArguments = (args: string[]): Values => {
+    const argsLenght = 4;
+    if (args.length < argsLenght) throw new Error('Not enough arguments');
+    if (args.length > argsLenght) throw new Error('Too many arguments');
+
+    if (!isNotNumber(args[2]) && !isNotNumber(args[3])) {
+        return {
+            value1: Number(args[2]),
+            value2: Number(args[3]),
+        }
+    } else {
+        throw new Error('Provided values were not numbers')
+    }
+}
+
 const calculateBmi = (height: number, weight: number): string => {
     const bmi = weight / (height / 100)**2;
 
@@ -11,4 +33,13 @@ const calculateBmi = (height: number, weight: number): string => {
     return 'Obese (Class III)';
 }
 
-console.log(calculateBmi(180, 74));
+try {
+    const { value1, value2 } = parseArguments(process.argv);
+    console.log(calculateBmi(value1, value2))
+} catch (error: unknown) {
+    let errorMessage = 'Something bad happened.'
+    if (error instanceof Error) {
+        errorMessage += ' Error: ' + error.message;
+    }
+    console.log(errorMessage)
+}
