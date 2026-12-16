@@ -7,7 +7,7 @@ const app = express();
 app.use(express.json());
 
 app.get('/hello', (_req, res) => {
-    res.send('hello');
+    res.send('Hello Full Stack!');
 });
 
 app.get('/bmi', (req, res) => {
@@ -25,8 +25,8 @@ app.get('/bmi', (req, res) => {
 
     res.json(
         {
-            weight: weight,
-            height: height,
+            weight: Number(weight),
+            height: Number(height),
             bmi: calculateBmi(Number(height), Number(weight))
         }
     );
@@ -56,7 +56,7 @@ app.post('/exercises', (req, res) => {
 });
 
 
-const PORT = 3003;
+const PORT = 3000;
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
