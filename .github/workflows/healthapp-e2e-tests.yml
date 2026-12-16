@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
@@ -17,11 +17,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
-          cache: 'npm'
-          cache-dependency-path: |
-            healthapp/package-lock.json
-            healthapp-tests/package-lock.json
+          node-version: 22
 
       - name: Install healthapp dependencies
         working-directory: ./healthapp
@@ -39,15 +35,9 @@ jobs:
         working-directory: ./healthapp-tests
         run: npx playwright install --with-deps chromium
 
-      - name: Start server and run e2e tests
+      - name: Run E2E tests
         working-directory: ./healthapp-tests
-        run: |
-          npm start --prefix ../healthapp &
-          SERVER_PID=$!
-          npx wait-on http://localhost:3000 --timeout 30000
-          npm test
-        env:
-          CI: true
+        run: npm test
 
       - name: Upload test report
         uses: actions/upload-artifact@v4
