@@ -1,4 +1,4 @@
-import type { NewPatientEntry } from "./types.ts";
+import { type NewPatientEntry, Gender } from "./types.ts";
 
 const isString = (text: unknown): text is string => {
  return typeof text === 'string' || text instanceof String;};
@@ -21,6 +21,17 @@ const parseDate = (date: unknown): string => {
   return date;
 };
 
+const isGender = (param: string): param is Gender => {
+    return (Object.values(Gender)).includes(param);
+};
+
+const parseGender = (gender: unknown): string => {
+    if (!gender || !isString(gender) || !isGender(gender)) {
+        throw new Error('Incorrect or missing gender: ' + gender);
+    }
+    return gender;
+};
+
 const parseNewPatientEntry = (object: unknown): NewPatientEntry => {
     if ( !object || typeof object !== 'object' ) {
         throw new Error('Incorrect or missing data');
@@ -31,7 +42,7 @@ const parseNewPatientEntry = (object: unknown): NewPatientEntry => {
             name: parseString(object.name),
             dateOfBirth: parseDate(object.dateOfBirth),
             ssn: parseString(object.ssn),
-            gender: parseString(object.gender),
+            gender: parseGender(object.gender),
             occupation: parseString(object.occupation)
         };
 

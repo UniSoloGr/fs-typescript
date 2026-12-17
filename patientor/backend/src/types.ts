@@ -22,3 +22,11 @@ export interface Diagnosis {
     "name": string,
     "latin"?: string
 };
+
+export const Gender = {
+    Male: 'male',
+    Female: 'female',
+    Other: 'other',
+};
+
+export type Gender = typeof Gender[keyof typeof Gender];

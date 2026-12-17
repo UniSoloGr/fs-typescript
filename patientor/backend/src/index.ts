@@ -21,7 +21,6 @@ app.get('/api/patients', (_req, res: Response<NonSensitivePatientEntry[]>) => {
 
 app.post('/api/patients', (req, res) => {
   try {
-    console.log(req.body);
     const NewPatientEntry = parseNewPatientEntry(req.body);
     const addedPatientEntry = patientService.addNewPatient(NewPatientEntry);
     res.json(addedPatientEntry);
