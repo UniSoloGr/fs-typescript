@@ -1,10 +1,16 @@
 import express from 'express';
 import cors from 'cors';
+import diagnoseService from './services/diagnoseService.ts';
 const app = express();
 app.use(express.json());
-app.use(cors())
+app.use(cors());
 
 const PORT = 3001;
+
+app.get('/api/diagnoses', (_req, res) => {
+  console.log("ok");
+  res.send(diagnoseService.getEntries());
+});
 
 app.get('/api/ping', (_req, res) => {
   console.log('someone pinged here');
