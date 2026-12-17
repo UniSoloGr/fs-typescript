@@ -15,6 +15,8 @@ export interface NonSensitivePatientEntry {
     "occupation": string
 };
 
+export type NewPatientEntry = Omit<PatientEntry, 'id'>;
+
 export interface Diagnosis {
     "code": string,
     "name": string,
